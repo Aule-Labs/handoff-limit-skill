@@ -1,0 +1,6 @@
+---
+description: Check remaining provider runway before long coding-agent work and write handoff.md when less than 5% remains.
+alwaysApply: true
+---
+
+Before any multi-step or high-context task, run `limitcheck status --json` and use the lowest remaining percentage across all windows. Prioritize weekly/monthly/secondary windows over the short window. Above 25% proceed with a checkpoint; 10–25% split scope; at or below 10% avoid starting large work and mention the reset time. Below 5% (`handoff.required: true`), stop starting new work and run `limitcheck handoff --agent "<name>" --model "<model>"`, then fill every section of `handoff.md` with what was done, what is left, what is undeployed, project state, tools, and decisions. Never invent usage values. If no provider payload is available, say the check is unavailable rather than guessing.

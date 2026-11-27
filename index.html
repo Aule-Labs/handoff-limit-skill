@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f5f1" />
+    <meta name="description" content="Give your coding agent a clear signal about its remaining rate-limit runway before it starts expensive work." />
+    <meta property="og:title" content="limitcheck — runway awareness for coding agents" />
+    <meta property="og:description" content="Install once. Your agent checks its limits and adjusts the work before it runs out." />
+    <meta property="og:url" content="https://limitcheck.vercel.app/" />
+    <meta property="og:image" content="https://limitcheck.vercel.app/public/og.svg" />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://limitcheck.vercel.app/" />
+    <link rel="icon" href="/public/mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>limitcheck — runway awareness for coding agents</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">skip to content</a>
+    <nav class="corner-nav" aria-label="Primary navigation">
+      <a href="/docs/">docs</a>
+      <a href="https://github.com/aule-labs/handoff-limit-skill" target="_blank" rel="noreferrer">github</a>
+    </nav>
+
+    <main class="page" id="main">
+      <header class="hero">
+        <a class="brand-mark" href="/" aria-label="Play the limitcheck mark animation" data-logo-burst>
+          <img src="/public/mark.svg" alt="" width="38" height="38" />
+        </a>
+        <div class="hero-copy">
+          <h1>Your agent should know when to sprint. And when to stop.</h1>
+          <p>Limitcheck gives coding agents a live sense of their remaining runway, so they can decide how deeply to work before the limit decides for them.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="primary-button" type="button" data-copy="npx --yes github:aule-labs/handoff-limit-skill"><span>Install agent awareness</span><span class="button-key">npx</span></button>
+          <a class="arrow-link" href="/docs/"><span>Read the 30-second docs</span><svg viewBox="0 0 28 13" aria-hidden="true"><path class="arrow-tail" d="M2 6.5h24"></path><path class="arrow-head" d="M11 3 15 6.5 11 10"></path></svg></a>
+        </div>
+        <p class="install-note"><code>npx --yes github:aule-labs/handoff-limit-skill</code><span>one-time setup</span></p>
+
+        <div class="hero-scene is-visible" aria-label="Agent runway decision example">
+          <div class="scene-toolbar"><span><i class="status-light"></i> agent planning</span><span>codex</span></div>
+          <div class="scene-body">
+            <div class="task-line"><span class="task-index">01</span><div><small>incoming task</small><strong>audit and refactor the authentication layer</strong></div></div>
+            <div class="runway-window"><div><span>5h window</span><small>resets in 2h 16m</small></div><strong>62%</strong><span class="runway-track"><i class="bar-62"></i></span></div>
+            <div class="runway-window"><div><span>weekly</span><small>resets in 4d</small></div><strong>18%</strong><span class="runway-track"><i class="bar-18 warning"></i></span></div>
+            <div class="agent-decision"><span>agent decision</span><strong>split the refactor into two checkpointed passes</strong></div>
+          </div>
+        </div>
+      </header>
+
+      <section class="story-section" data-reveal>
+        <div class="story-copy">
+          <span class="story-number">01</span>
+          <h2>The check happens before the expensive part.</h2>
+          <p>The installed skill teaches the agent when to look. Large refactor, long build, multi-file migration—it checks first, without you having to remember.</p>
+        </div>
+        <div class="product-scene scene-sequence" aria-label="Agent checking sequence">
+          <div class="sequence-row"><span class="sequence-state is-done">✓</span><div><small>task received</small><strong>implement workspace permissions</strong></div></div>
+          <div class="sequence-row active"><span class="sequence-state"><i></i></span><div><small>limitcheck</small><strong>reading available windows</strong></div></div>
+          <div class="sequence-row"><span class="sequence-state">03</span><div><small>next</small><strong>scope work from the lowest runway</strong></div></div>
+        </div>
+      </section>
+
+      <section class="story-section" data-reveal>
+        <div class="story-copy">
+          <span class="story-number">02</span>
+          <h2>The shortest-looking limit is not always the one that matters.</h2>
+          <p>A healthy five-hour window can hide an exhausted week. The agent reads every window and plans from the lowest one.</p>
+        </div>
+        <div class="product-scene scene-windows" aria-label="Normalized provider windows">
+          <div class="scene-caption"><span>normalized runway</span><span>lowest wins</span></div>
+          <div class="window-card"><div class="window-heading"><span>codex / 5h</span><strong>62% left</strong></div><span class="window-meter"><i class="bar-62"></i></span></div>
+          <div class="window-card selected"><div class="window-heading"><span>codex / weekly</span><strong>18% left</strong></div><span class="window-meter"><i class="bar-18 warning"></i></span><small>planning signal</small></div>
+          <div class="decision-chip">split work · checkpoint often</div>
+        </div>
+      </section>
+
+      <section class="story-section" data-reveal>
+        <div class="story-copy">
+          <span class="story-number">03</span>
+          <h2>One install. The agents already on your machine learn the habit.</h2>
+          <p>Codex, Claude Code, Cursor, OpenCode, CrocBot, and custom harnesses all get the same small protocol. Provider auth stays where it already lives.</p>
+        </div>
+        <div class="product-scene scene-agents" aria-label="Agent install targets">
+          <div class="scene-caption"><span>detected surfaces</span><span>installed</span></div>
+          <ul>
+            <li><span>codex</span><small>skill</small><i>✓</i></li>
+            <li><span>claude code</span><small>skill</small><i>✓</i></li>
+            <li><span>cursor</span><small>rule</small><i>✓</i></li>
+            <li><span>opencode</span><small>skill</small><i>✓</i></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="closing" data-reveal>
+        <p>That’s the whole product. Install it once, and let the agent decide how much work its runway can support.</p>
+        <div class="hero-actions">
+          <button class="primary-button" type="button" data-copy="npx --yes github:aule-labs/handoff-limit-skill"><span>Install agent awareness</span><span class="button-key">npx</span></button>
+          <a class="arrow-link" href="/docs/"><span>See exactly how it works</span><svg viewBox="0 0 28 13" aria-hidden="true"><path class="arrow-tail" d="M2 6.5h24"></path><path class="arrow-head" d="M11 3 15 6.5 11 10"></path></svg></a>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p><strong>limitcheck.</strong> runway-aware on purpose.</p>
+        <p><a href="/docs/">docs</a><span>·</span><a href="https://github.com/aule-labs/handoff-limit-skill" target="_blank" rel="noreferrer">github</a><span>·</span><a href="https://social-sdk.dev/" target="_blank" rel="noreferrer">visual roots</a><span>·</span><span>mit licensed</span></p>
+      </footer>
+    </main>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+    <canvas class="logo-canvas" aria-hidden="true" data-logo-canvas></canvas>
+    <script>
+      const toast = document.querySelector("[data-toast]");
+      let toastTimer;
+
+      document.querySelectorAll("[data-copy]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(button.dataset.copy);
+            toast.textContent = "install command copied";
+            button.classList.add("is-copied");
+            setTimeout(() => button.classList.remove("is-copied"), 1100);
+          } catch {
+            toast.textContent = "copy unavailable";
+          }
+          toast.classList.add("is-visible");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 1600);
+        });
+      });
+
+      const revealItems = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const observer = new IntersectionObserver((entries, revealObserver) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -12%" });
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+      }
+
+      const logoTrigger = document.querySelector("[data-logo-burst]");
+      const logoImage = logoTrigger?.querySelector("img");
+      const logoCanvas = document.querySelector("[data-logo-canvas]");
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      let logoAnimationFrame;
+      let logoIsAnimating = false;
+
+      const easeOutCubic = (value) => 1 - Math.pow(1 - value, 3);
+      const easeInOutCubic = (value) => value < .5
+        ? 4 * value * value * value
+        : 1 - Math.pow(-2 * value + 2, 3) / 2;
+
+      function sizeLogoCanvas(context) {
+        const ratio = Math.min(devicePixelRatio || 1, 2);
+        logoCanvas.width = Math.round(innerWidth * ratio);
+        logoCanvas.height = Math.round(innerHeight * ratio);
+        logoCanvas.style.width = `${innerWidth}px`;
+        logoCanvas.style.height = `${innerHeight}px`;
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        return ratio;
+      }
+
+      function makeLogoParticles(bounds) {
+        const sampleSize = 144;
+        const sampleCanvas = document.createElement("canvas");
+        const sampleContext = sampleCanvas.getContext("2d", { willReadFrequently: true });
+        sampleCanvas.width = sampleSize;
+        sampleCanvas.height = sampleSize;
+        sampleContext.drawImage(logoImage, 0, 0, sampleSize, sampleSize);
+
+        const pixels = sampleContext.getImageData(0, 0, sampleSize, sampleSize).data;
+        const particles = [];
+        const centerX = bounds.left + bounds.width / 2;
+        const centerY = bounds.top + bounds.height / 2;
+        const travel = Math.hypot(innerWidth, innerHeight) * .68;
+
+        for (let y = 0; y < sampleSize; y += 2) {
+          for (let x = 0; x < sampleSize; x += 2) {
+            const pixel = (y * sampleSize + x) * 4;
+            const alpha = pixels[pixel + 3];
+            if (alpha < 72) continue;
+
+            const originX = bounds.left + (x / sampleSize) * bounds.width;
+            const originY = bounds.top + (y / sampleSize) * bounds.height;
+            const radial = Math.atan2(originY - centerY, originX - centerX);
+            const angle = radial + (Math.random() - .5) * 2.25;
+            const distance = 70 + Math.pow(Math.random(), .6) * travel;
+
+            particles.push({
+              originX,
+              originY,
+              burstX: Math.cos(angle) * distance + (Math.random() - .25) * 120,
+              burstY: Math.sin(angle) * distance + Math.random() * 150,
+              drift: (Math.random() - .5) * 70,
+              size: .7 + Math.random() * 1.25,
+              rotation: Math.random() * Math.PI,
+              spin: (Math.random() - .5) * 9,
+              color: `rgba(${pixels[pixel]}, ${pixels[pixel + 1]}, ${pixels[pixel + 2]}, ${alpha / 255})`,
+            });
+          }
+        }
+
+        return particles;
+      }
+
+      function finishLogoBurst(context) {
+        cancelAnimationFrame(logoAnimationFrame);
+        context.clearRect(0, 0, innerWidth, innerHeight);
+        logoCanvas.classList.remove("is-active");
+        logoTrigger.classList.remove("is-bursting");
+        document.body.classList.remove("logo-is-bursting");
+        logoIsAnimating = false;
+      }
+
+      async function playLogoBurst(event) {
+        event.preventDefault();
+        if (logoIsAnimating || reducedMotion.matches) return;
+
+        logoIsAnimating = true;
+        try {
+          await logoImage.decode();
+          const context = logoCanvas.getContext("2d");
+          sizeLogoCanvas(context);
+          const particles = makeLogoParticles(logoImage.getBoundingClientRect());
+          const duration = 1540;
+          const start = performance.now();
+
+          logoCanvas.classList.add("is-active");
+          logoTrigger.classList.add("is-bursting");
+          document.body.classList.add("logo-is-bursting");
+
+          function draw(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const outbound = progress < .56;
+            const phase = outbound ? easeOutCubic(progress / .56) : 1 - easeInOutCubic((progress - .56) / .44);
+            const veil = Math.sin(progress * Math.PI) * .88;
+
+            context.clearRect(0, 0, innerWidth, innerHeight);
+            context.fillStyle = `rgba(245, 245, 241, ${veil})`;
+            context.fillRect(0, 0, innerWidth, innerHeight);
+
+            particles.forEach((particle) => {
+              const x = particle.originX + particle.burstX * phase + particle.drift * Math.sin(progress * Math.PI);
+              const y = particle.originY + particle.burstY * phase + Math.sin(phase * Math.PI) * particle.drift;
+              const opacity = .25 + .75 * Math.sin((.18 + progress * .82) * Math.PI);
+
+              context.save();
+              context.globalAlpha = Math.max(.2, opacity);
+              context.translate(x, y);
+              context.rotate(particle.rotation + particle.spin * phase);
+              context.fillStyle = particle.color;
+              context.fillRect(-particle.size, -particle.size * .45, particle.size * 2.6, particle.size * .9);
+              context.restore();
+            });
+
+            if (progress < 1) {
+              logoAnimationFrame = requestAnimationFrame(draw);
+            } else {
+              finishLogoBurst(context);
+            }
+          }
+
+          logoAnimationFrame = requestAnimationFrame(draw);
+        } catch {
+          logoIsAnimating = false;
+          logoTrigger.classList.add("is-fallback-pulse");
+          setTimeout(() => logoTrigger.classList.remove("is-fallback-pulse"), 420);
+        }
+      }
+
+      logoTrigger?.addEventListener("click", playLogoBurst);
+    </script>
+  </body>
+</html>
