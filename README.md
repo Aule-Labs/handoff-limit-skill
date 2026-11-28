@@ -20,13 +20,13 @@ It is intentionally boring to integrate:
 The package includes the CLI and the agent guidance. One command bootstraps the global CLI, detects the coding agents installed on the machine, and installs the runway instructions for them:
 
 ```bash
-npx --yes github:aule-labs/handoff-limit-skill
+npx --yes handoff-limit
 ```
 
 After that, agents can call `limitcheck status --json` directly. If you prefer an explicit command, this is equivalent:
 
 ```bash
-npx --yes github:aule-labs/handoff-limit-skill install
+npx --yes handoff-limit install
 ```
 
 The bootstrap adds compatible guidance for Codex-style skills, Claude Code, Cursor rules, OpenCode, CrocBot when detected, and generic `AGENTS.md` / `CLAUDE.md` workspaces. It never overwrites existing guidance files.

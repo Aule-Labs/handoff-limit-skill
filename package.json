@@ -1,5 +1,5 @@
 {
-  "name": "handoff-limit-skill",
+  "name": "handoff-limit",
   "version": "0.3.0",
   "description": "A provider-agnostic rate-limit status tool for coding agents that writes a handoff.md below 5% remaining.",
   "installSource": "github:aule-labs/handoff-limit-skill",
